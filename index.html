@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رقيب | منظومة متابعة مراكز الشباب</title>
+<meta name="claude:search" content="لوحة متابعة ورقابة على إيرادات وأصول مراكز الشباب، بواجهة عربية بشكل نظام حكومي. فيها خريطة مصر بالمحافظات، وجداول المراكز والملاحظات الرقابية، ورسوم الإيرادات، وصفحة تفصيلية لكل مركز، ومساعد للاستعلام. البيانات المعروضة تجريبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f6,#0e1415);--card:light-dark(#fff,#161f20);--ink:light-dark(#18252a,#e4ecec);--mut:light-dark(#5d6d73,#93a4a8);
+--line:light-dark(#e2e7e9,#27353a);--side:light-dark(#0f3b3d,#0a2526);--sideink:#cfe3e1;--pri:light-dark(#0f6b68,#4fb3ad);--pri2:light-dark(#e6f2f1,#17302f);
+--hi:light-dark(#c42b2b,#f06a6a);--hibg:light-dark(#fdecec,#3a1c1c);--md:light-dark(#b86e00,#f0b04a);--mdbg:light-dark(#fff4e0,#3a2c12);
+--ok:light-dark(#2d7d4f,#5fc48a);--okbg:light-dark(#e8f5ed,#16301f);--land:light-dark(#e9eeee,#1d2a2c);--sea:light-dark(#f7fafa,#121b1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:var(--sideink);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid #ffffff1f;margin-bottom:10px}
+.brand b{display:block;color:#fff;font-size:20px;line-height:1.2}.brand small{font-size:12px;opacity:.8;line-height:1.4;display:block}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none;min-height:44px}
+nav a:hover{background:#ffffff14}nav a.on{background:#ffffff22;color:#fff;font-weight:600}
+nav a svg{width:18px;height:18px;flex:none;opacity:.85}nav .cnt{margin-inline-start:auto;background:#c42b2b;color:#fff;font-size:12px;border-radius:10px;padding:0 7px}
+.foot{margin-top:auto;font-size:12px;opacity:.7;padding:8px}
+header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 24px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+.env{font-size:12px;border:1px solid var(--md);color:var(--md);border-radius:4px;padding:0 6px}
+.hsp{margin-inline-start:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+label.sc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+select,input[type=search]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.user{display:flex;align-items:center;gap:8px;font-size:13px}.user i{width:34px;height:34px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-style:normal;font-weight:700}
+.user small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+main{padding:22px 24px 40px;max-width:1320px;width:100%}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph h2{font-size:24px;margin:0;line-height:1.3}.ph p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.crumb{font-size:13px;color:var(--mut)}.crumb a{color:var(--pri);text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px;white-space:nowrap}
+.kpi small{font-size:12px;color:var(--mut)}.kpi small.up{color:var(--ok)}.kpi small.dn{color:var(--hi)}
+.kpi.warn b{color:var(--hi)}
+.grid{display:grid;gap:14px;margin-bottom:14px}.g2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 a,.lnk{font-size:13px;font-weight:500;color:var(--pri);text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:600;color:var(--mut);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:light-dark(#f8fafa,#131b1c)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--pri2)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:1px 10px;white-space:nowrap}
+.p-hi{background:var(--hibg);color:var(--hi)}.p-md{background:var(--mdbg);color:var(--md)}.p-ok{background:var(--okbg);color:var(--ok)}.p-in{background:var(--pri2);color:var(--pri)}
+.rbar{display:flex;align-items:center;gap:8px}.rbar s{display:block;height:6px;border-radius:3px;background:var(--line);flex:1;min-width:50px;text-decoration:none;position:relative;overflow:hidden}
+.rbar s i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:3px}
+.muted{color:var(--mut)}.small{font-size:13px}
+#map{width:100%;height:auto;display:block;background:var(--sea);border-radius:8px}
+#map .gv{cursor:pointer}#map .gv:focus{outline:none}#map .gv:focus circle.o{stroke-width:3}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.hb s{height:10px;background:var(--pri2);border-radius:3px;text-decoration:none;display:block}.hb s i{display:block;height:100%;background:var(--pri);border-radius:3px}
+svg.ch{width:100%;display:block;overflow:visible}
+svg{direction:ltr}svg text{font-family:inherit}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fd{border-top:1px solid var(--line);padding:14px 0}
+.fd:first-child{border-top:0;padding-top:0}
+.fd h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fd p{margin:4px 0;font-size:14px}
+.fd .meta{font-size:12px;color:var(--mut)}
+.note{background:var(--okbg);border-inline-start:3px solid var(--ok);padding:8px 12px;border-radius:6px;font-size:13px;margin-top:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;font-size:14px}
+.info span{display:block;color:var(--mut);font-size:12px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:320px;max-height:60vh;overflow-y:auto;padding:4px}
+.msg{max-width:85%;padding:10px 14px;border-radius:10px;font-size:14px;white-space:pre-line}
+.msg.q{align-self:flex-start;background:var(--pri);color:#fff}
+.msg.a{align-self:flex-end;background:var(--pri2)}
+.msg.a small{display:block;margin-top:6px;color:var(--mut);font-size:12px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sugs button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;min-height:36px}
+form.ask{display:flex;gap:8px}form.ask input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+.mtog{display:none}
+@media(max-width:1000px){.g2,.g3,.g11{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px;gap:2px}
+ .brand{border:0;margin:0;padding:4px 8px;flex-basis:100%}
+ nav{display:flex;overflow-x:auto;gap:2px;flex-basis:100%}nav a{white-space:nowrap;padding:8px 10px;flex:none}nav a svg{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px}
+ .foot{display:none}header{padding:10px 14px}main{padding:16px 14px 32px}.user span{display:none}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.kpi b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 35 8v11c0 9.5-6.3 16.4-15 19-8.7-2.6-15-9.5-15-19V8z" fill="#ffffff1a" stroke="#cfe3e1" stroke-width="1.5"/><path d="M13 21l5 5 9-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>رقيب</b><small>منظومة متابعة إيرادات وأصول مراكز الشباب</small></div>
+  </div>
+  <nav id="nav">
+    <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>لوحة المتابعة</a>
+    <a href="#centers" data-v="centers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>المراكز</a>
+    <a href="#findings" data-v="findings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg>الملاحظات الرقابية<span class="cnt" id="ncnt"></span></a>
+    <a href="#ask" data-v="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>المساعد</a>
+  </nav>
+  <div class="foot">الإصدار 0.9 · بيانات تجريبية</div>
+</aside>
+<div>
+<header>
+  <h1 id="htitle">لوحة المتابعة</h1><span class="env">بيئة تجريبية</span>
+  <div class="hsp">
+    <label class="sc">نطاق العرض <select id="scope" aria-label="نطاق العرض"></select></label>
+    <span class="small muted">آخر تحديث للبيانات: 31/12/2026 06:00 · المصادر: EZYXS، كشوف البنوك، شيتات Excel</span>
+    <div class="user"><i>م.س</i><span>منى سامي<small id="urole">إدارة المتابعة المركزية</small></span></div>
+  </div>
+</header>
+<main id="main"></main>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D={"centers": [{"id": "5eb4421e-0512-581e-9e0e-4dfe72aa5cf9", "code": "DEMO-01", "name": "النخيل", "gov": "القاهرة", "adm": "إدارة شباب مدينة نصر", "area": "URBAN", "size": "A", "lat": 30.0408, "lon": 31.3301, "risk": 0, "revenue": [111434, 114590, 142522, 150050, 164546, 193282, 219060, 222016, 178592, 163229, 130429, 112165], "bookings_m": [271, 247, 340, 395, 464, 597, 720, 734, 516, 433, 294, 257], "bookings": 5268, "ez_share": 43, "ez_collected": 822488, "ez_settled": 822488, "cancel": 4.2, "cash": 962190, "deposited": 962190, "facilities": 6, "cash_m": [63559, 62286, 75269, 76000, 78749, 94540, 100815, 104363, 89116, 87595, 70438, 59460], "dep_m": [63559, 62286, 75269, 76000, 78749, 94540, 100815, 104363, 89116, 87595, 70438, 59460], "mix": {"BOOKING": 1363280, "MEMBERSHIP": 166560, "RENT": 372075}}, {"id": "a23ae862-a9c2-5ef3-a586-2a5a898a9f34", "code": "DEMO-02", "name": "الياسمين", "gov": "القاهرة", "adm": "إدارة شباب مدينة نصر", "area": "URBAN", "size": "A", "lat": 30.0565, "lon": 31.3444, "risk": 87, "revenue": [122398, 113950, 136794, 148702, 170702, 195130, 226590, 224302, 171982, 158558, 134734, 114622], "bookings_m": [264, 244, 356, 379, 513, 609, 736, 731, 503, 428, 315, 260], "bookings": 5338, "ez_share": 43, "ez_collected": 817980, "ez_settled": 817980, "cancel": 4.4, "cash": 975210, "deposited": 920374, "facilities": 6, "cash_m": [68795, 60110, 70951, 76868, 85286, 101987, 112593, 106310, 80208, 81134, 75026, 55942], "dep_m": [68795, 60110, 70951, 76868, 85286, 94067, 104388, 98040, 72913, 72895, 67028, 49033], "mix": {"BOOKING": 1380144, "MEMBERSHIP": 157020, "RENT": 381300}}, {"id": "5e0b64b1-a2eb-597b-8fcc-8443b048da8b", "code": "DEMO-03", "name": "الريحان", "gov": "القاهرة", "adm": "إدارة شباب حلوان", "area": "URBAN", "size": "B", "lat": 29.8341, "lon": 31.3229, "risk": 70, "revenue": [34678, 36670, 44218, 49108, 50438, 60108, 70410, 71800, 54728, 47264, 42242, 34134], "bookings_m": [120, 119, 176, 187, 218, 275, 342, 345, 243, 191, 149, 115], "bookings": 2480, "ez_share": 40, "ez_collected": 239772, "ez_settled": 220285, "cancel": 5.0, "cash": 325307, "deposited": 325307, "facilities": 4, "cash_m": [19580, 19806, 24079, 27837, 28423, 31613, 33614, 37553, 29155, 26478, 25406, 21763], "dep_m": [19580, 19806, 24079, 27837, 28423, 31613, 33614, 37553, 29155, 26478, 25406, 21763], "mix": {"BOOKING": 375338, "MEMBERSHIP": 68240, "RENT": 152220}}, {"id": "a7670787-2ea9-561f-ac54-58aa4a3b55e8", "code": "DEMO-04", "name": "اللوتس", "gov": "القاهرة", "adm": "إدارة شباب حلوان", "area": "URBAN", "size": "B", "lat": 29.854, "lon": 31.3363, "risk": 0, "revenue": [34894, 33312, 42188, 48528, 55322, 61550, 65592, 65008, 49940, 47292, 35760, 36154], "bookings_m": [125, 112, 163, 187, 220, 304, 333, 324, 237, 198, 132, 124], "bookings": 2459, "ez_share": 39, "ez_collected": 221760, "ez_settled": 221760, "cancel": 3.7, "cash": 318714, "deposited": 318714, "facilities": 4, "cash_m": [19055, 20606, 24875, 28672, 29779, 31027, 32904, 31961, 27664, 26826, 23060, 22285], "dep_m": [19055, 20606, 24875, 28672, 29779, 31027, 32904, 31961, 27664, 26826, 23060, 22285], "mix": {"BOOKING": 368460, "MEMBERSHIP": 66680, "RENT": 140400}}, {"id": "cf765a2a-1fc8-5a34-b37f-458cb8f1e996", "code": "DEMO-05", "name": "البنفسج", "gov": "القاهرة", "adm": "إدارة شباب حلوان", "area": "URBAN", "size": "C", "lat": 29.8613, "lon": 31.3359, "risk": 55, "revenue": [10370, 13260, 16525, 13655, 17825, 18935, 19705, 22850, 16020, 16600, 14275, 13055], "bookings_m": [58, 72, 91, 79, 106, 128, 123, 136, 103, 98, 76, 66], "bookings": 1136, "ez_share": 47, "ez_collected": 90120, "ez_settled": 90120, "cancel": 4.3, "cash": 86712, "deposited": 86712, "facilities": 2, "cash_m": [5386, 5804, 7675, 6037, 8007, 8698, 8107, 10789, 7342, 6273, 6766, 5828], "dep_m": [5386, 5804, 7675, 6037, 8007, 8698, 8107, 10789, 7342, 6273, 6766, 5828], "mix": {"BOOKING": 147000, "MEMBERSHIP": 20875, "RENT": 25200}}, {"id": "14a42132-c87c-5839-a407-799245edba7c", "code": "DEMO-06", "name": "الصفصاف", "gov": "الجيزة", "adm": "إدارة شباب الدقي", "area": "URBAN", "size": "A", "lat": 30.0472, "lon": 31.2227, "risk": 0, "revenue": [125961, 105437, 136761, 152839, 166267, 193707, 227707, 223483, 191939, 156575, 129203, 109667], "bookings_m": [269, 238, 341, 399, 478, 596, 758, 731, 551, 422, 292, 254], "bookings": 5329, "ez_share": 43, "ez_collected": 821876, "ez_settled": 821876, "cancel": 4.1, "cash": 968632, "deposited": 968632, "facilities": 6, "cash_m": [66932, 58686, 77610, 78051, 80927, 92908, 103523, 107185, 90940, 82255, 68669, 60946], "dep_m": [66932, 58686, 77610, 78051, 80927, 92908, 103523, 107185, 90940, 82255, 68669, 60946], "mix": {"BOOKING": 1379396, "MEMBERSHIP": 170400, "RENT": 369750}}, {"id": "47161002-bfee-5881-affe-ab55f866ebf1", "code": "DEMO-07", "name": "الزيزفون", "gov": "الجيزة", "adm": "إدارة شباب الدقي", "area": "URBAN", "size": "B", "lat": 30.048, "lon": 31.2155, "risk": 65, "revenue": [38460, 32856, 43214, 45230, 48898, 58706, 70604, 65400, 49412, 48890, 37260, 34558], "bookings_m": [106, 113, 152, 183, 211, 271, 333, 330, 222, 192, 132, 122], "bookings": 2367, "ez_share": 41, "ez_collected": 236720, "ez_settled": 236720, "cancel": 5.2, "cash": 304398, "deposited": 304398, "facilities": 4, "cash_m": [20862, 19623, 24129, 23839, 24157, 29132, 37044, 31619, 27191, 25278, 21189, 20335], "dep_m": [20862, 19623, 24129, 23839, 24157, 29132, 37044, 31619, 27191, 25278, 21189, 20335], "mix": {"BOOKING": 358728, "MEMBERSHIP": 65600, "RENT": 149160}}, {"id": "4cead4b2-4642-55d6-81b5-7751d7efdb20", "code": "DEMO-08", "name": "الفل", "gov": "الجيزة", "adm": "إدارة شباب أوسيم", "area": "URBAN", "size": "B", "lat": 30.1126, "lon": 31.1376, "risk": 82, "revenue": [34180, 32052, 42384, 39690, 44834, 51176, 61014, 68632, 51554, 42838, 37008, 31534], "bookings_m": [101, 94, 148, 161, 210, 245, 304, 325, 241, 172, 115, 104], "bookings": 2220, "ez_share": 43, "ez_collected": 230832, "ez_settled": 230832, "cancel": 27.8, "cash": 281953, "deposited": 281953, "facilities": 4, "cash_m": [19246, 17340, 25431, 21623, 23467, 28450, 27037, 32569, 23742, 22101, 22079, 18868], "dep_m": [19246, 17340, 25431, 21623, 23467, 28450, 27037, 32569, 23742, 22101, 22079, 18868], "mix": {"BOOKING": 328636, "MEMBERSHIP": 71160, "RENT": 137100}}, {"id": "35fcfa99-83c7-594d-9700-876d457bf55a", "code": "DEMO-09", "name": "النرجس", "gov": "الجيزة", "adm": "إدارة شباب أوسيم", "area": "RURAL", "size": "B", "lat": 30.1074, "lon": 31.1457, "risk": 0, "revenue": [31638, 31542, 40014, 34856, 43874, 51544, 58268, 56178, 48734, 37256, 33894, 30834], "bookings_m": [86, 90, 137, 144, 171, 232, 276, 247, 198, 146, 118, 105], "bookings": 1950, "ez_share": 38, "ez_collected": 190148, "ez_settled": 190148, "cancel": 4.1, "cash": 284070, "deposited": 284070, "facilities": 4, "cash_m": [18814, 18085, 22308, 20428, 24297, 27715, 32199, 29844, 27273, 22893, 20510, 19704], "dep_m": [18814, 18085, 22308, 20428, 24297, 27715, 32199, 29844, 27273, 22893, 20510, 19704], "mix": {"BOOKING": 291592, "MEMBERSHIP": 65080, "RENT": 141960}}, {"id": "37b773c7-55a4-5677-b629-8ebc51560c0a", "code": "DEMO-10", "name": "الأقحوان", "gov": "الجيزة", "adm": "إدارة شباب أوسيم", "area": "RURAL", "size": "C", "lat": 30.121, "lon": 31.1456, "risk": 0, "revenue": [8965, 9525, 13755, 12105, 14790, 20675, 23300, 19910, 15060, 12960, 12005, 7860], "bookings_m": [37, 44, 62, 69, 80, 121, 143, 116, 85, 60, 64, 41], "bookings": 922, "ez_share": 47, "ez_collected": 79580, "ez_settled": 79580, "cancel": 3.8, "cash": 81224, "deposited": 81224, "facilities": 2, "cash_m": [5156, 5159, 7403, 5719, 7343, 8740, 9929, 8336, 6666, 5885, 5888, 5000], "dep_m": [5156, 5159, 7403, 5719, 7343, 8740, 9929, 8336, 6666, 5885, 5888, 5000], "mix": {"BOOKING": 119670, "MEMBERSHIP": 22200, "RENT": 29040}}, {"id": "6a52ddc6-7d8f-561c-807d-747bf64bc560", "code": "DEMO-11", "name": "السنديان", "gov": "الشرقية", "adm": "إدارة شباب بلبيس", "area": "RURAL", "size": "B", "lat": 30.4274, "lon": 31.5692, "risk": 82, "revenue": [33548, 30398, 32288, 35670, 50116, 51882, 57444, 57134, 36432, 30154, 24742, 22856], "bookings_m": [103, 81, 99, 138, 197, 233, 287, 267, 186, 151, 109, 110], "bookings": 1961, "ez_share": 41, "ez_collected": 189052, "ez_settled": 189052, "cancel": 4.8, "cash": 248906, "deposited": 248906, "facilities": 4, "cash_m": [23536, 18937, 18964, 19972, 27310, 26327, 28688, 29116, 16435, 16776, 11463, 11382], "dep_m": [23536, 18937, 18964, 19972, 27310, 26327, 28688, 29116, 16435, 16776, 11463, 11382], "mix": {"BOOKING": 293254, "MEMBERSHIP": 58840, "RENT": 110570}}, {"id": "f81e052c-e939-5b39-ba4f-ed660d37abf3", "code": "DEMO-12", "name": "الكافور", "gov": "الشرقية", "adm": "إدارة شباب بلبيس", "area": "RURAL", "size": "C", "lat": 30.4084, "lon": 31.5521, "risk": 69, "revenue": [11830, 11875, 11515, 10825, 11520, 14315, 17590, 16285, 12225, 12185, 9985, 6570], "bookings_m": [57, 55, 55, 68, 75, 97, 123, 104, 89, 83, 59, 48], "bookings": 913, "ez_share": 54, "ez_collected": 79590, "ez_settled": 79590, "cancel": 4.5, "cash": 57153, "deposited": 57153, "facilities": 2, "cash_m": [5983, 5727, 5380, 4109, 4451, 5140, 5670, 6032, 5029, 4735, 3210, 1687], "dep_m": [5983, 5727, 5380, 4109, 4451, 5140, 5670, 6032, 5029, 4735, 3210, 1687], "mix": {"BOOKING": 118170, "MEMBERSHIP": 21950, "RENT": 6600}}, {"id": "66e828ab-3e7e-5b62-9695-f3c6e5ca0769", "code": "DEMO-13", "name": "الندى", "gov": "الشرقية", "adm": "إدارة شباب الزقازيق", "area": "URBAN", "size": "B", "lat": 30.6062, "lon": 31.5192, "risk": 67, "revenue": [32344, 35532, 39266, 43966, 50104, 48510, 55418, 55008, 45960, 41410, 36996, 33100], "bookings_m": [100, 114, 122, 143, 179, 185, 231, 227, 175, 151, 101, 91], "bookings": 1819, "ez_share": 37, "ez_collected": 193396, "ez_settled": 193396, "cancel": 4.3, "cash": 297376, "deposited": 297376, "facilities": 4, "cash_m": [20392, 20987, 24213, 27295, 29078, 24110, 30632, 28982, 24877, 23876, 22692, 20242], "dep_m": [20392, 20987, 24213, 27295, 29078, 24110, 30632, 28982, 24877, 23876, 22692, 20242], "mix": {"BOOKING": 296184, "MEMBERSHIP": 67320, "RENT": 154110}}, {"id": "ae36dfd8-fab1-5df0-bbce-bb4e694cd9d2", "code": "DEMO-14", "name": "العنبر", "gov": "الشرقية", "adm": "إدارة شباب الزقازيق", "area": "RURAL", "size": "B", "lat": 30.5992, "lon": 31.522, "risk": 0, "revenue": [29436, 31166, 34412, 37154, 46730, 48250, 58892, 57602, 44888, 48842, 34814, 27990], "bookings_m": [83, 91, 115, 141, 203, 214, 265, 259, 185, 163, 99, 85], "bookings": 1903, "ez_share": 38, "ez_collected": 187882, "ez_settled": 187882, "cancel": 3.2, "cash": 284863, "deposited": 284863, "facilities": 4, "cash_m": [19640, 19532, 20867, 20546, 25555, 24700, 30766, 29787, 24474, 27350, 22976, 18670], "dep_m": [19640, 19532, 20867, 20546, 25555, 24700, 30766, 29787, 24474, 27350, 22976, 18670], "mix": {"BOOKING": 283866, "MEMBERSHIP": 64840, "RENT": 151470}}, {"id": "dd9cca4b-15b6-5f62-875d-56c6a961c13b", "code": "DEMO-15", "name": "الريان", "gov": "الشرقية", "adm": "إدارة شباب بلبيس", "area": "RURAL", "size": "C", "lat": 30.4205, "lon": 31.545, "risk": 0, "revenue": [9110, 9785, 11860, 12505, 15880, 16380, 18095, 19800, 16165, 13810, 10450, 9735], "bookings_m": [42, 46, 59, 65, 82, 90, 115, 120, 90, 80, 52, 50], "bookings": 891, "ez_share": 45, "ez_collected": 73700, "ez_settled": 73700, "cancel": 4.1, "cash": 79591, "deposited": 79591, "facilities": 2, "cash_m": [4820, 4706, 5815, 6762, 8214, 7250, 7887, 8520, 6999, 6565, 6154, 5899], "dep_m": [4820, 4706, 5815, 6762, 8214, 7250, 7887, 8520, 6999, 6565, 6154, 5899], "mix": {"BOOKING": 115050, "MEMBERSHIP": 22725, "RENT": 25800}}, {"id": "5b9df13a-9184-5cfc-9389-5e9318a0b7cf", "code": "DEMO-16", "name": "السوسن", "gov": "أسيوط", "adm": "إدارة شباب أسيوط", "area": "URBAN", "size": "A", "lat": 27.1746, "lon": 31.1853, "risk": 100, "revenue": [105752, 110824, 127804, 131774, 154886, 180146, 212682, 191192, 145148, 129568, 110108, 94248], "bookings_m": [246, 234, 332, 363, 441, 539, 693, 685, 455, 405, 273, 253], "bookings": 4919, "ez_share": 49, "ez_collected": 824264, "ez_settled": 824264, "cancel": 22.8, "cash": 757623, "deposited": 757623, "facilities": 6, "cash_m": [57039, 56988, 62782, 64877, 73129, 76513, 95117, 76454, 56039, 52937, 45796, 39952], "dep_m": [57039, 56988, 62782, 64877, 73129, 76513, 95117, 76454, 56039, 52937, 45796, 39952], "mix": {"BOOKING": 1241312, "MEMBERSHIP": 170820, "RENT": 282000}}, {"id": "60efc1d1-c78b-5e5c-8a9f-312cd6f29ffd", "code": "DEMO-17", "name": "الواحة", "gov": "أسيوط", "adm": "إدارة شباب أبنوب", "area": "RURAL", "size": "B", "lat": 27.2617, "lon": 31.1493, "risk": 78, "revenue": [33878, 31824, 37642, 43018, 44708, 48540, 60324, 57188, 45352, 38472, 28318, 25872], "bookings_m": [93, 92, 116, 142, 176, 202, 258, 281, 178, 147, 75, 70], "bookings": 1830, "ez_share": 37, "ez_collected": 183420, "ez_settled": 183420, "cancel": 4.2, "cash": 290832, "deposited": 290832, "facilities": 4, "cash_m": [21215, 20032, 22769, 22896, 22309, 29953, 30484, 31669, 27562, 24214, 19543, 18186], "dep_m": [21215, 20032, 22769, 22896, 22309, 29953, 30484, 31669, 27562, 24214, 19543, 18186], "mix": {"BOOKING": 274096, "MEMBERSHIP": 69240, "RENT": 151800}}, {"id": "eeb7e71f-bd8f-5987-9566-b441e47fbd8a", "code": "DEMO-18", "name": "الغاردينيا", "gov": "أسيوط", "adm": "إدارة شباب أسيوط", "area": "URBAN", "size": "B", "lat": 27.1961, "lon": 31.1912, "risk": 0, "revenue": [37906, 31714, 39092, 47602, 51214, 57376, 73608, 65792, 54132, 51644, 34520, 31922], "bookings_m": [123, 104, 145, 171, 231, 284, 362, 335, 214, 206, 119, 105], "bookings": 2399, "ez_share": 41, "ez_collected": 235082, "ez_settled": 235082, "cancel": 3.2, "cash": 312654, "deposited": 312654, "facilities": 4, "cash_m": [21529, 18454, 22176, 27312, 24927, 29483, 37786, 33236, 29762, 26200, 20814, 20975], "dep_m": [21529, 18454, 22176, 27312, 24927, 29483, 37786, 33236, 29762, 26200, 20814, 20975], "mix": {"BOOKING": 362592, "MEMBERSHIP": 68160, "RENT": 145770}}, {"id": "4a98110a-bd47-53fb-b1d2-8a2beaefcc4e", "code": "DEMO-19", "name": "الخزامى", "gov": "أسيوط", "adm": "إدارة شباب أبنوب", "area": "RURAL", "size": "C", "lat": 27.2731, "lon": 31.132, "risk": 0, "revenue": [9465, 10015, 13060, 11675, 14370, 16770, 19905, 18655, 14880, 14300, 12690, 7755], "bookings_m": [40, 48, 65, 54, 84, 92, 117, 105, 84, 84, 58, 35], "bookings": 866, "ez_share": 43, "ez_collected": 70895, "ez_settled": 70895, "cancel": 4.8, "cash": 81496, "deposited": 81496, "facilities": 2, "cash_m": [5835, 5309, 7343, 5987, 6564, 8695, 8659, 7705, 7005, 7085, 6561, 4748], "dep_m": [5835, 5309, 7343, 5987, 6564, 8695, 8659, 7705, 7005, 7085, 6561, 4748], "mix": {"BOOKING": 112410, "MEMBERSHIP": 22750, "RENT": 28380}}, {"id": "c4aeb423-0645-5334-bee2-62ce75b5dcd0", "code": "DEMO-20", "name": "القرنفل", "gov": "أسيوط", "adm": "إدارة شباب أبنوب", "area": "RURAL", "size": "B", "lat": 27.2784, "lon": 31.1455, "risk": 0, "revenue": [31584, 29764, 31260, 43310, 41306, 45664, 62676, 58044, 52146, 37430, 34896, 33426], "bookings_m": [99, 92, 127, 152, 171, 205, 272, 276, 208, 162, 111, 113], "bookings": 1988, "ez_share": 39, "ez_collected": 194740, "ez_settled": 194740, "cancel": 4.9, "cash": 280095, "deposited": 280095, "facilities": 4, "cash_m": [19110, 19868, 18740, 24758, 22414, 23803, 30967, 28521, 26095, 22566, 21180, 22073], "dep_m": [19110, 19868, 18740, 24758, 22414, 23803, 30967, 28521, 26095, 22566, 21180, 22073], "mix": {"BOOKING": 295036, "MEMBERSHIP": 65080, "RENT": 141390}}], "findings": [{"center_id": "a23ae862-a9c2-5ef3-a586-2a5a898a9f34", "rule": "CASH_NOT_DEPOSITED", "severity": "HIGH", "score": 87, "title": "مبالغ نقدية محصلة غير مودعة بالبنك", "why": "منذ شهر يونيو تم تحصيل 54,836 جنيه نقدًا بالورديات دون أن تظهر في كشف الحساب البنكي للمركز، بمتوسط 7,834 جنيه شهريًا.", "source": "شيت الورديات (Excel) + كشف حساب البنك", "status": "NEW", "review": null, "since": 6, "impact": 54836.0}, {"center_id": "5e0b64b1-a2eb-597b-8fcc-8443b048da8b", "rule": "ONLINE_NOT_SETTLED", "severity": "HIGH", "score": 70, "title": "تحصيلات إلكترونية لم تصل لحساب المركز", "why": "منذ شهر يوليو سجّل تطبيق EZYXS تحصيل 128,474 جنيه للمركز، بينما بلغت التسويات الواردة بكشف الحساب البنكي 108,987 جنيه فقط، بفارق 19,487 جنيه (15%).", "source": "EZYXS + كشف حساب البنك", "status": "NEW", "review": null, "since": 7, "impact": 19487.0}, {"center_id": "4cead4b2-4642-55d6-81b5-7751d7efdb20", "rule": "COUNTER_CANCEL_HIGH", "severity": "MEDIUM", "score": 82, "title": "ارتفاع نسبة إلغاء حجوزات الشباك", "why": "28% من حجوزات الملاعب المسجلة على الشباك تم إلغاؤها في النظام، مقابل 4% في المتوسط على مستوى المراكز. القيمة التقديرية للحجوزات الملغاة الزائدة عن المعدل الطبيعي 29,235 جنيه.", "source": "سجل الحجوزات (EZYXS + الشباك)", "status": "NEW", "review": null, "since": 1, "impact": 29235.0}, {"center_id": "5b9df13a-9184-5cfc-9389-5e9318a0b7cf", "rule": "COUNTER_CANCEL_HIGH", "severity": "MEDIUM", "score": 74, "title": "ارتفاع نسبة إلغاء حجوزات الشباك", "why": "23% من حجوزات الملاعب المسجلة على الشباك تم إلغاؤها في النظام، مقابل 4% في المتوسط على مستوى المراكز. القيمة التقديرية للحجوزات الملغاة الزائدة عن المعدل الطبيعي 102,221 جنيه.", "source": "سجل الحجوزات (EZYXS + الشباك)", "status": "NEW", "review": null, "since": 1, "impact": 102221.0}, {"center_id": "5b9df13a-9184-5cfc-9389-5e9318a0b7cf", "rule": "SHIFT_CASH_DIFF", "severity": "HIGH", "score": 83, "title": "عجز متكرر في نقدية الورديات", "why": "98 وردية بعجز يتجاوز 100 جنيه، بإجمالي 26,435 جنيه، ويتركز أغلبها في ورديات يوم الاثنين.", "source": "شيت الورديات (Excel)", "status": "NEW", "review": null, "since": 1, "impact": 26435.0}, {"center_id": "cf765a2a-1fc8-5a34-b37f-458cb8f1e996", "rule": "SHIFT_CASH_DIFF", "severity": "HIGH", "score": 55, "title": "عجز متكرر في نقدية الورديات", "why": "16 وردية بعجز يتجاوز 100 جنيه، بإجمالي 3,506 جنيه، ويتركز أغلبها في ورديات يوم الخميس.", "source": "شيت الورديات (Excel)", "status": "NEW", "review": null, "since": 2, "impact": 3506.0}, {"center_id": "14a42132-c87c-5839-a407-799245edba7c", "rule": "UTILITY_SPIKE", "severity": "MEDIUM", "score": 82, "title": "ارتفاع استهلاك الكهرباء", "why": "استهلاك الكهرباء عن شهر أغسطس يعادل 2.8 ضعف متوسط المراكز المماثلة في الفئة خلال نفس الشهر.", "source": "فواتير المرافق (Excel)", "status": "JUSTIFIED", "review": "أفاد مدير المركز بإقامة دوري صيفي ليلي طوال شهر أغسطس بموافقة المديرية (خطاب رقم 412 بتاريخ 28/07/2026). تم الاطلاع على المستند وقبول المبرر.", "since": 8, "impact": null}, {"center_id": "47161002-bfee-5881-affe-ab55f866ebf1", "rule": "UTILITY_SPIKE", "severity": "MEDIUM", "score": 65, "title": "ارتفاع مستمر في استهلاك المياه", "why": "استهلاك المياه أعلى من متوسط المراكز المماثلة بنحو 1.5 ضعف لمدة 4 أشهر متتالية بدءًا من سبتمبر.", "source": "فواتير المرافق (Excel)", "status": "NEW", "review": null, "since": 9, "impact": null}, {"center_id": "5b9df13a-9184-5cfc-9389-5e9318a0b7cf", "rule": "RENT_OVERDUE", "severity": "HIGH", "score": 90, "title": "تأخر سداد القيمة الإيجارية", "why": "مستأجر الكافيتريا لم يسدد القيمة الإيجارية منذ 5 أشهر، بإجمالي مستحقات 90,750 جنيه.", "source": "سجل العقود (Excel) + كشف حساب البنك", "status": "NEW", "review": null, "since": 8, "impact": 90750.0}, {"center_id": "6a52ddc6-7d8f-561c-807d-747bf64bc560", "rule": "RENT_OVERDUE", "severity": "HIGH", "score": 82, "title": "تأخر سداد القيمة الإيجارية", "why": "مستأجر الكافيتريا لم يسدد القيمة الإيجارية منذ 4 أشهر، بإجمالي مستحقات 35,200 جنيه.", "source": "سجل العقود (Excel) + كشف حساب البنك", "status": "NEW", "review": null, "since": 9, "impact": 35200.0}, {"center_id": "f81e052c-e939-5b39-ba4f-ed660d37abf3", "rule": "ASSET_VACANT", "severity": "MEDIUM", "score": 69, "title": "أصل غير مستغل", "why": "محل (مساحة 25 م²) غير مؤجر منذ 9 أشهر، ولا يوجد عقد ساري عليه.", "source": "سجل الأصول والعقود (Excel)", "status": "NEW", "review": null, "since": 3, "impact": null}, {"center_id": "66e828ab-3e7e-5b62-9695-f3c6e5ca0769", "rule": "LOW_UTILIZATION", "severity": "MEDIUM", "score": 67, "title": "انخفاض استغلال حمام السباحة", "why": "عدد المترددين المسجلين في حجوزات حمام السباحة يمثل 32% فقط من متوسط المراكز المماثلة (حضر، فئة ب) نسبةً للطاقة الاستيعابية.", "source": "سجل الحجوزات (EZYXS + الشباك)", "status": "NEW", "review": null, "since": 1, "impact": null}, {"center_id": "60efc1d1-c78b-5e5c-8a9f-312cd6f29ffd", "rule": "REVENUE_DROP", "severity": "HIGH", "score": 78, "title": "انخفاض إيرادات الملاعب بأكثر من المعدل الموسمي", "why": "منذ أكتوبر انخفضت إيرادات حجز الملاعب بالمركز بنسبة 28% زيادةً عن الانخفاض الموسمي الطبيعي الذي سجلته باقي المراكز في نفس الفترة.", "source": "سجل الحجوزات والمدفوعات (EZYXS + الشباك)", "status": "NEW", "review": null, "since": 10, "impact": 11998.0}], "national_cancel": 4.3, "total_revenue": 14105849, "total_bookings": 48958, "sources": ["EZYXS", "كشف حساب البنك", "شيتات Excel"]};
+const EG=[[[34.249,31.212],[34.26,31.184],[34.299,31.079],[34.328,30.994],[34.368,30.907],[34.418,30.792],[34.479,30.652],[34.501,30.572],[34.505,30.53],[34.526,30.495],[34.526,30.439],[34.533,30.4],[34.587,30.359],[34.634,30.262],[34.692,30.115],[34.731,30.018],[34.742,29.941],[34.785,29.836],[34.825,29.741],[34.85,29.638],[34.847,29.569],[34.879,29.505],[34.861,29.473],[34.843,29.441],[34.818,29.412],[34.8,29.378],[34.778,29.346],[34.753,29.328],[34.746,29.291],[34.728,29.25],[34.728,29.199],[34.699,29.171],[34.692,29.135],[34.674,29.107],[34.674,29.034],[34.688,29],[34.645,28.968],[34.645,28.923],[34.649,28.863],[34.62,28.847],[34.627,28.816],[34.627,28.782],[34.627,28.747],[34.613,28.72],[34.584,28.673],[34.569,28.627],[34.53,28.573],[34.519,28.544],[34.523,28.507],[34.49,28.473],[34.461,28.441],[34.443,28.384],[34.429,28.357],[34.411,28.32],[34.411,28.277],[34.415,28.234],[34.433,28.205],[34.454,28.18],[34.447,28.144],[34.44,28.11],[34.425,28.082],[34.443,28.053],[34.429,27.984],[34.4,27.968],[34.379,27.938],[34.353,27.919],[34.332,27.891],[34.321,27.862],[34.285,27.864],[34.263,27.825],[34.238,27.795],[34.22,27.769],[34.256,27.769],[34.263,27.735],[34.227,27.757],[34.199,27.783],[34.08,27.801],[33.986,27.887],[33.918,27.936],[33.878,27.935],[33.849,27.965],[33.813,27.99],[33.788,28.017],[33.763,28.05],[33.716,28.075],[33.702,28.104],[33.673,28.146],[33.659,28.174],[33.619,28.234],[33.576,28.281],[33.435,28.367],[33.399,28.414],[33.371,28.443],[33.306,28.49],[33.288,28.516],[33.266,28.539],[33.263,28.576],[33.23,28.57],[33.219,28.629],[33.194,28.674],[33.219,28.742],[33.216,28.777],[33.205,28.806],[33.176,28.836],[33.173,28.882],[33.176,28.919],[33.169,28.961],[33.173,29.004],[33.144,29.032],[33.115,29.042],[33.079,29.064],[33.065,29.096],[33.039,29.118],[33.011,29.145],[32.957,29.203],[32.921,29.218],[32.885,29.243],[32.874,29.279],[32.856,29.306],[32.82,29.36],[32.82,29.397],[32.791,29.426],[32.741,29.456],[32.723,29.493],[32.723,29.539],[32.712,29.581],[32.679,29.6],[32.687,29.632],[32.679,29.662],[32.69,29.696],[32.69,29.733],[32.658,29.777],[32.625,29.816],[32.625,29.846],[32.611,29.893],[32.571,29.929],[32.575,29.963],[32.575,29.996],[32.561,29.968],[32.532,29.956],[32.492,29.951],[32.467,29.915],[32.474,29.882],[32.51,29.866],[32.409,29.752],[32.363,29.687],[32.359,29.63],[32.337,29.6],[32.359,29.571],[32.377,29.535],[32.438,29.497],[32.496,29.441],[32.528,29.424],[32.557,29.399],[32.582,29.368],[32.597,29.324],[32.604,29.292],[32.618,29.262],[32.629,29.22],[32.658,29.12],[32.661,29.09],[32.64,29.061],[32.629,29.009],[32.625,28.973],[32.661,28.934],[32.676,28.89],[32.705,28.858],[32.748,28.804],[32.784,28.799],[32.82,28.749],[32.867,28.6],[32.928,28.551],[32.953,28.531],[32.975,28.5],[33.003,28.49],[33.043,28.414],[33.086,28.369],[33.108,28.347],[33.119,28.31],[33.155,28.256],[33.201,28.212],[33.223,28.185],[33.248,28.161],[33.284,28.132],[33.317,28.097],[33.338,28.071],[33.367,28.051],[33.396,28.028],[33.443,28.016],[33.511,27.958],[33.536,27.916],[33.576,27.85],[33.587,27.805],[33.536,27.827],[33.489,27.845],[33.475,27.816],[33.5,27.788],[33.515,27.759],[33.551,27.762],[33.554,27.732],[33.54,27.705],[33.569,27.683],[33.594,27.653],[33.558,27.681],[33.525,27.678],[33.497,27.646],[33.536,27.616],[33.565,27.572],[33.558,27.536],[33.619,27.507],[33.637,27.465],[33.666,27.43],[33.677,27.399],[33.684,27.356],[33.723,27.313],[33.763,27.29],[33.806,27.273],[33.839,27.242],[33.839,27.193],[33.831,27.16],[33.839,27.121],[33.867,27.095],[33.9,27.058],[33.893,27.028],[33.921,26.989],[33.943,26.945],[33.965,26.922],[33.997,26.896],[34.004,26.864],[33.979,26.837],[33.947,26.83],[33.947,26.8],[33.95,26.77],[33.932,26.682],[33.943,26.653],[33.986,26.634],[34.015,26.611],[34.022,26.58],[34.058,26.542],[34.105,26.427],[34.119,26.4],[34.141,26.373],[34.177,26.315],[34.263,26.14],[34.299,26.087],[34.339,26.001],[34.418,25.903],[34.436,25.861],[34.501,25.772],[34.537,25.736],[34.634,25.569],[34.649,25.522],[34.67,25.479],[34.681,25.429],[34.699,25.402],[34.742,25.351],[34.76,25.309],[34.796,25.255],[34.807,25.211],[34.854,25.138],[34.94,25.003],[34.944,24.971],[34.969,24.926],[34.994,24.887],[34.994,24.85],[35.001,24.816],[35.037,24.785],[35.063,24.764],[35.081,24.735],[35.106,24.657],[35.127,24.618],[35.145,24.586],[35.16,24.559],[35.145,24.527],[35.185,24.485],[35.235,24.4],[35.372,24.306],[35.43,24.186],[35.455,24.159],[35.495,24.108],[35.495,24.139],[35.523,24.122],[35.552,24.11],[35.588,24.076],[35.603,24.048],[35.635,24.002],[35.667,24.007],[35.718,23.994],[35.754,23.968],[35.775,23.924],[35.786,23.892],[35.75,23.933],[35.7,23.918],[35.664,23.919],[35.628,23.929],[35.581,23.936],[35.552,23.96],[35.513,23.977],[35.491,23.948],[35.484,23.918],[35.491,23.87],[35.48,23.828],[35.477,23.798],[35.502,23.769],[35.505,23.735],[35.509,23.685],[35.505,23.642],[35.505,23.556],[35.491,23.512],[35.495,23.482],[35.523,23.44],[35.541,23.409],[35.552,23.377],[35.549,23.33],[35.559,23.283],[35.567,23.246],[35.574,23.212],[35.621,23.139],[35.635,23.11],[35.653,23.073],[35.667,22.982],[35.696,22.931],[35.736,22.884],[35.765,22.871],[35.725,22.931],[35.757,22.923],[35.772,22.891],[35.783,22.842],[35.811,22.812],[35.829,22.785],[35.887,22.736],[35.923,22.722],[35.955,22.705],[35.984,22.693],[36.042,22.69],[36.121,22.676],[36.197,22.651],[36.225,22.636],[36.276,22.592],[36.297,22.523],[36.312,22.492],[36.344,22.467],[36.373,22.445],[36.405,22.433],[36.423,22.398],[36.441,22.356],[36.506,22.329],[36.542,22.31],[36.625,22.249],[36.715,22.17],[36.747,22.161],[36.783,22.165],[36.809,22.121],[36.834,22.096],[36.873,22.074],[36.899,22.03],[36.884,21.996],[36.65,21.996],[36.416,21.996],[36.186,21.996],[35.952,21.996],[35.718,21.996],[35.487,21.996],[35.253,21.996],[35.019,21.996],[34.789,21.996],[34.555,21.996],[34.325,21.996],[34.091,21.996],[33.857,21.996],[33.626,21.996],[33.392,21.996],[33.18,21.996],[33.057,21.996],[32.957,21.996],[32.852,21.996],[32.751,21.996],[32.647,21.996],[32.546,21.996],[32.442,21.996],[32.341,21.996],[32.237,21.996],[32.136,21.996],[32.035,21.996],[31.931,21.996],[31.83,21.996],[31.725,21.996],[31.625,21.996],[31.52,21.996],[31.434,21.996],[31.466,22.084],[31.491,22.148],[31.484,22.195],[31.441,22.224],[31.405,22.224],[31.358,22.188],[31.315,22.102],[31.261,22.001],[31.211,21.994],[31.113,21.994],[31.016,21.994],[30.919,21.994],[30.822,21.994],[30.725,21.994],[30.627,21.994],[30.53,21.994],[30.433,21.994],[30.336,21.994],[30.239,21.994],[30.138,21.994],[30.041,21.994],[29.943,21.994],[29.846,21.994],[29.749,21.994],[29.652,21.994],[29.554,21.994],[29.457,21.994],[29.36,21.994],[29.263,21.994],[29.166,21.994],[29.068,21.994],[28.971,21.994],[28.874,21.994],[28.777,21.994],[28.68,21.994],[28.582,21.994],[28.485,21.994],[28.388,21.994],[28.291,21.994],[28.194,21.994],[28.096,21.994],[27.999,21.994],[27.902,21.994],[27.805,21.994],[27.708,21.994],[27.61,21.994],[27.513,21.994],[27.416,21.994],[27.315,21.994],[27.218,21.994],[27.121,21.994],[27.024,21.994],[26.926,21.994],[26.829,21.994],[26.732,21.994],[26.635,21.994],[26.538,21.994],[26.44,21.994],[26.343,21.994],[26.246,21.996],[26.149,21.996],[26.052,21.996],[25.954,21.996],[25.857,21.996],[25.76,21.996],[25.663,21.996],[25.566,21.996],[25.468,21.996],[25.371,21.996],[25.274,21.996],[25.177,21.996],[25.08,21.996],[24.982,21.996],[24.982,22.286],[24.982,22.579],[24.982,22.871],[24.982,23.163],[24.982,23.455],[24.982,23.747],[24.982,24.037],[24.982,24.33],[24.982,24.622],[24.982,24.914],[24.982,25.206],[24.982,25.498],[24.982,25.789],[24.982,26.081],[24.982,26.373],[24.982,26.665],[24.982,26.861],[24.982,27.05],[24.982,27.138],[24.982,27.475],[24.982,27.627],[24.982,27.666],[24.982,28.019],[24.982,28.097],[24.982,28.492],[24.982,28.89],[24.982,29.058],[24.982,29.181],[24.975,29.238],[24.957,29.292],[24.874,29.468],[24.864,29.503],[24.86,29.542],[24.871,29.615],[24.856,29.679],[24.806,29.755],[24.799,29.797],[24.813,29.848],[24.813,29.89],[24.727,30.079],[24.698,30.123],[24.687,30.182],[24.705,30.218],[24.745,30.284],[24.763,30.317],[24.799,30.361],[24.831,30.388],[24.889,30.464],[24.907,30.498],[24.918,30.532],[24.95,30.621],[24.961,30.677],[24.975,30.716],[24.99,30.751],[24.993,30.785],[24.982,30.826],[24.939,30.907],[24.925,30.957],[24.889,31.018],[24.86,31.146],[24.86,31.227],[24.849,31.312],[24.849,31.349],[24.86,31.381],[25.022,31.494],[25.062,31.579],[25.087,31.614],[25.152,31.656],[25.162,31.584],[25.173,31.552],[25.213,31.526],[25.263,31.523],[25.303,31.506],[25.368,31.513],[25.404,31.503],[25.443,31.518],[25.476,31.521],[25.638,31.56],[25.825,31.614],[25.868,31.621],[25.965,31.616],[26.361,31.521],[26.649,31.489],[26.682,31.476],[26.732,31.479],[26.826,31.449],[26.865,31.437],[26.912,31.437],[26.948,31.449],[26.984,31.44],[27.016,31.425],[27.056,31.408],[27.117,31.391],[27.186,31.384],[27.225,31.368],[27.258,31.379],[27.319,31.381],[27.344,31.354],[27.362,31.315],[27.384,31.268],[27.416,31.238],[27.445,31.224],[27.477,31.214],[27.542,31.205],[27.589,31.194],[27.661,31.18],[27.718,31.189],[27.837,31.238],[27.87,31.219],[27.891,31.155],[27.895,31.123],[27.927,31.099],[27.974,31.092],[28.154,31.094],[28.183,31.079],[28.233,31.074],[28.298,31.062],[28.338,31.064],[28.381,31.082],[28.424,31.084],[28.456,31.067],[28.514,31.052],[28.554,31.038],[28.734,30.984],[28.77,30.967],[28.813,30.957],[28.824,30.925],[28.856,30.907],[29.029,30.827],[29.191,30.834],[29.356,30.895],[29.504,30.957],[29.558,30.991],[29.598,31.01],[29.767,31.121],[29.781,31.148],[29.839,31.155],[29.886,31.19],[29.911,31.214],[29.958,31.249],[30.005,31.287],[30.033,31.3],[30.069,31.334],[30.095,31.285],[30.138,31.275],[30.174,31.271],[30.145,31.251],[30.156,31.222],[30.206,31.238],[30.253,31.251],[30.282,31.241],[30.303,31.271],[30.26,31.27],[30.181,31.271],[30.217,31.287],[30.253,31.303],[30.314,31.351],[30.336,31.381],[30.35,31.422],[30.354,31.464],[30.343,31.498],[30.365,31.46],[30.397,31.444],[30.372,31.462],[30.357,31.491],[30.397,31.491],[30.426,31.474],[30.458,31.462],[30.494,31.459],[30.537,31.464],[30.678,31.496],[30.973,31.587],[30.865,31.548],[30.789,31.511],[30.735,31.489],[30.692,31.464],[30.627,31.435],[30.57,31.427],[30.541,31.403],[30.57,31.39],[30.627,31.388],[30.667,31.405],[30.696,31.417],[30.728,31.388],[30.757,31.423],[30.789,31.444],[30.822,31.435],[30.861,31.433],[30.894,31.42],[30.926,31.433],[30.973,31.444],[31.009,31.471],[31.023,31.498],[31.07,31.518],[31.099,31.504],[31.131,31.516],[31.11,31.54],[31.07,31.565],[31.023,31.584],[30.977,31.584],[31.013,31.597],[31.099,31.607],[31.221,31.58],[31.351,31.53],[31.38,31.518],[31.419,31.491],[31.524,31.45],[31.556,31.444],[31.596,31.445],[31.747,31.482],[31.837,31.525],[31.873,31.536],[31.913,31.535],[31.945,31.521],[31.959,31.494],[31.995,31.445],[32.01,31.417],[32.057,31.374],[32.093,31.366],[32.129,31.337],[32.19,31.3],[32.071,31.354],[32.046,31.374],[32.017,31.388],[31.992,31.408],[31.967,31.437],[31.945,31.491],[31.92,31.525],[31.884,31.528],[31.855,31.516],[31.877,31.464],[31.877,31.433],[31.851,31.455],[31.823,31.444],[31.859,31.444],[31.88,31.417],[31.844,31.417],[31.83,31.379],[31.859,31.361],[31.826,31.361],[31.794,31.354],[31.79,31.32],[31.769,31.298],[31.794,31.278],[31.83,31.275],[31.862,31.243],[31.887,31.224],[31.905,31.251],[31.891,31.224],[31.916,31.204],[31.952,31.204],[31.988,31.231],[32.017,31.219],[32.031,31.19],[32.039,31.15],[32.017,31.128],[32.046,31.141],[32.071,31.114],[32.046,31.087],[32.085,31.084],[32.107,31.053],[32.1,31.094],[32.132,31.082],[32.161,31.094],[32.183,31.124],[32.219,31.106],[32.273,31.119],[32.28,31.155],[32.294,31.199],[32.291,31.231],[32.269,31.258],[32.247,31.28],[32.215,31.278],[32.258,31.288],[32.301,31.281],[32.33,31.271],[32.345,31.243],[32.391,31.226],[32.42,31.197],[32.463,31.162],[32.51,31.108],[32.535,31.087],[32.564,31.07],[32.6,31.062],[32.647,31.06],[32.687,31.064],[32.762,31.081],[32.852,31.119],[32.91,31.148],[32.841,31.101],[32.809,31.094],[32.751,31.072],[32.665,31.052],[32.715,31.052],[32.744,31.043],[32.831,31.079],[32.885,31.094],[32.917,31.092],[32.946,31.108],[32.971,31.081],[32.996,31.055],[33.025,31.065],[33.047,31.096],[33.061,31.124],[33.029,31.114],[32.993,31.099],[32.953,31.108],[32.985,31.109],[33.014,31.145],[33.043,31.167],[33.079,31.175],[33.108,31.197],[33.147,31.135],[33.126,31.101],[33.144,31.062],[33.187,31.062],[33.223,31.06],[33.194,31.074],[33.248,31.091],[33.284,31.092],[33.317,31.101],[33.277,31.108],[33.385,31.114],[33.407,31.138],[33.443,31.151],[33.482,31.133],[33.572,31.121],[33.615,31.116],[33.648,31.118],[33.853,31.163],[34.047,31.229],[34.199,31.314],[34.224,31.276],[34.249,31.212]],[[34.008,27.509],[34.037,27.486],[34.051,27.455],[34.011,27.47],[33.975,27.487],[33.932,27.494],[33.914,27.524],[33.943,27.536],[33.979,27.524],[34.008,27.509]],[[34.584,27.955],[34.62,27.928],[34.584,27.918],[34.548,27.919],[34.519,27.93],[34.497,27.953],[34.494,27.989],[34.512,28.014],[34.541,28.004],[34.508,27.987],[34.53,27.965],[34.569,27.974]]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('en-US'),num=x=>nf.format(Math.round(x));
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MS=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const GC={'القاهرة':'01','الجيزة':'21','الشرقية':'13','أسيوط':'25'};
+const SZ={A:'أ',B:'ب',C:'ج'};
+const RULE={CASH_NOT_DEPOSITED:'التحصيل والإيداع',ONLINE_NOT_SETTLED:'التحصيل الإلكتروني',COUNTER_CANCEL_HIGH:'إلغاء الحجوزات',SHIFT_CASH_DIFF:'نقدية الورديات',UTILITY_SPIKE:'فواتير المرافق',RENT_OVERDUE:'الإيجارات',ASSET_VACANT:'الأصول',LOW_UTILIZATION:'استغلال المنشآت',REVENUE_DROP:'الإيرادات'};
+const REV=['أ. هشام عبد العزيز','أ. نجلاء فؤاد','أ. طارق السيد','أ. إيمان رشدي'];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const C={};D.centers.forEach((c,i)=>{C[c.id]=c;c.no=GC[c.gov]+String(101+i).slice(-3);c.gap=Math.max(0,c.cash-c.deposited);c.dp=c.cash?Math.min(100,c.deposited/c.cash*100):100;c.full='مركز شباب '+c.name;c.total=sum(c.revenue);c.slug='center-'+c.code.slice(-2)});
+const GOVS=[...new Set(D.centers.map(c=>c.gov))];
+// ترقيم الملاحظات وتواريخ الرصد
+D.findings.sort((a,b)=>a.since-b.since||b.score-a.score).forEach((f,i)=>{
+  f.ref='2026/'+String(31+i*7).padStart(4,'0');
+  const m=Math.min(f.since+1,12);f.date=`${String(3+(i*5)%20).padStart(2,'0')}/${String(m).padStart(2,'0')}/2026`;
+  f.owner=REV[GOVS.indexOf(C[f.center_id].gov)%REV.length];
+  f.log=[{t:f.date,x:'رصد آلي بواسطة محرك المتابعة'}];
+  if(f.status==='JUSTIFIED')f.log.push({t:'14/09/2026',x:'رد مدير المركز وإرفاق المستند'},{t:'17/09/2026',x:'قبول المبرر بواسطة '+f.owner});
+});
+const ST={NEW:['جديدة','p-in'],REVIEW:['قيد المراجعة','p-md'],JUSTIFIED:['مُبررة ومغلقة','p-ok']};
+const lvl=s=>s>=70?['مرتفع','p-hi','var(--hi)']:s>0?['متوسط','p-md','var(--md)']:['منخفض','p-ok','var(--ok)'];
+let scope='ALL';
+const inScope=c=>scope==='ALL'||c.gov===scope;
+const cs=()=>D.centers.filter(inScope);
+const fs=(all)=>D.findings.filter(f=>inScope(C[f.center_id])&&(all||f.status!=='JUSTIFIED'));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const riskCell=s=>{const l=lvl(s);return `<div class="rbar"><span class="pill ${l[1]}">${l[0]}</span><s><i style="width:${Math.max(s,3)}%;background:${l[2]}"></i></s><span class="num small">${s}</span></div>`};
+const scopeName=()=>scope==='ALL'?'جميع المحافظات':'محافظة '+scope;
+
+$('#scope').innerHTML='<option value="ALL">الوزارة – جميع المحافظات</option>'+GOVS.map(g=>`<option value="${esc(g)}">مديرية الشباب والرياضة بـ${esc(g)}</option>`).join('');
+
+// ---------- رسوم ----------
+const charts=[];
+function bars(el,series,opt={}){
+  const draw=()=>{
+    const W=el.clientWidth||600,H=opt.h||220,pl=8,pr=52,pt=12,pb=26,n=series[0].v.length,k=series.length;
+    const mx=Math.max(1,...series.flatMap(s=>s.v))*1.1,step=(W-pl-pr)/n,bw=Math.min(28,step*.7/k);
+    const y=v=>pt+(H-pt-pb)*(1-v/mx);
+    let s='';
+    for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W-pr+6}" y="${y(v)+4}" font-size="11" fill="var(--mut)">${v>=1000?num(v/1000)+' ألف':num(v)}</text>`}
+    for(let i=0;i<n;i++){
+      const cx=W-pr-step*(i+.5);
+      series.forEach((sr,j)=>{const x=cx-(k*bw)/2+j*bw,v=sr.v[i];s+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${Math.max(0,y(0)-y(v))}" rx="2" fill="${sr.c}"><title>${M[i]}: ${num(v)}</title></rect>`});
+      if(W>420||i%2===0)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${MS[i]}</text>`;
+    }
+    el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=s;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(el);charts.push(ro);draw();
+}
+const legend=items=>`<div class="legend">${items.map(([c,t])=>`<span><i style="background:${c};border-radius:2px"></i>${t}</span>`).join('')}</div>`;
+
+// ---------- خريطة ----------
+const BB={ALL:[24.6,22,37,31.8],'القاهرة':[30.9,29.75,31.75,30.35],'الجيزة':[30.6,29.6,31.5,30.3],'الشرقية':[31.1,30.25,32.05,30.95],'أسيوط':[30.6,26.85,31.6,27.6]};
+const NILE=[[31.33,22.0],[31.55,22.35],[32.05,22.8],[32.5,23.3],[32.85,23.8],[32.89,24.09],[32.9,24.5],[32.87,24.98],[32.6,25.4],[32.63,25.7],[32.72,26.1],[32.4,26.16],[31.9,26.35],[31.7,26.56],[31.47,26.95],[31.18,27.18],[30.97,27.6],[30.8,28.1],[30.86,28.6],[31.06,29.07],[31.2,29.5],[31.23,30.05],[31.0,30.6],[30.6,31.0],[30.37,31.45]];
+const NILE2=[[31.23,30.05],[31.4,30.7],[31.6,31.1],[31.82,31.45]];
+function drawMap(el){
+  const W=el.clientWidth||520;
+  const [x0,y0,x1,y1]=BB[scope],H=Math.round(W*Math.min(1.05,(y1-y0)/(x1-x0)/0.87+.02));
+  const k=Math.min(W/(x1-x0)/1.0,H/((y1-y0)*1.15));
+  const ox=(W-(x1-x0)*k)/2,oy=(H-(y1-y0)*1.15*k)/2;
+  const Y=lat=>oy+(y1-lat)*1.15*k;
+  const XL=lon=>ox+(lon-x0)*k; // اتجاه طبيعي للخريطة: الغرب يسار
+  const P=pts=>pts.map(p=>XL(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  let s=EG.map(r=>`<polygon points="${P(r)}" fill="var(--land)" stroke="light-dark(#b9c6c8,#3b4b4e)" stroke-width="1"/>`).join('');
+  s+=`<polyline points="${P(NILE)}" fill="none" stroke="light-dark(#8cc3dc,#2f6c85)" stroke-width="${scope==='ALL'?2.2:4}" stroke-linejoin="round"/><polyline points="${P(NILE2)}" fill="none" stroke="light-dark(#8cc3dc,#2f6c85)" stroke-width="${scope==='ALL'?1.6:3}"/>`;
+  if(scope==='ALL'){
+    s+=`<text x="${XL(28.4)}" y="${Y(31.55)}" font-size="12" fill="var(--mut)" text-anchor="middle">البحر المتوسط</text><text x="${XL(35.4)}" y="${Y(25.2)}" font-size="12" fill="var(--mut)" text-anchor="middle">البحر الأحمر</text>`;
+    const off={'القاهرة':[W/16,W/30],'الجيزة':[-W/18,W/40],'الشرقية':[W/16,-W/14],'أسيوط':[0,0]};
+    GOVS.forEach(g=>{
+      const g_cs=D.centers.filter(c=>c.gov===g),n=D.findings.filter(f=>f.status!=='JUSTIFIED'&&C[f.center_id].gov===g).length,r=Math.max(...g_cs.map(c=>c.risk));
+      const lo=sum(g_cs.map(c=>c.lon))/g_cs.length,la=sum(g_cs.map(c=>c.lat))/g_cs.length,[dx,dy]=off[g]||[0,0];
+      const cx=XL(lo)+dx,cy=Y(la)+dy,R=Math.max(13,W/32),l=lvl(r);
+      s+=`<g class="gv" tabindex="0" role="button" aria-label="${esc(g)}: ${n} ملاحظات مفتوحة" data-g="${esc(g)}"><line x1="${XL(lo)}" y1="${Y(la)}" x2="${cx}" y2="${cy}" stroke="var(--mut)"/><circle class="o" cx="${cx}" cy="${cy}" r="${R}" fill="${l[2]}" fill-opacity=".9" stroke="var(--card)" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text><text x="${cx+(dx<0?-R-6:R+6)}" y="${cy+5}" text-anchor="${dx<0?'end':'start'}" font-size="13" font-weight="600" fill="var(--ink)">${esc(g)}</text></g>`;
+    });
+  }else{
+    cs().forEach((c,i)=>{const a=(i*137.5)*Math.PI/180,j=W/26;const cx=XL(c.lon)+Math.cos(a)*j*(1+i%3*.4),cy=Y(c.lat)+Math.sin(a)*j*(1+i%3*.4),l=lvl(c.risk);
+      s+=`<g class="gv" tabindex="0" role="button" aria-label="${esc(c.full)}" data-c="${c.slug}"><circle class="o" cx="${cx}" cy="${cy}" r="9" fill="${l[2]}" stroke="var(--card)" stroke-width="2"/><text x="${cx+13}" y="${cy+4}" font-size="12" fill="var(--ink)" text-anchor="start">${esc(c.name)}</text></g>`});
+  }
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
+}
+
+// ---------- الصفحات ----------
+const V={};
+V.overview=()=>{
+  const c=cs(),f=fs(),tot=sum(c.map(x=>x.total)),
+    gap=sum(c.map(x=>x.gap)),hot=c.filter(x=>x.risk>=70).length,mon=Array.from({length:12},(_,i)=>sum(c.map(x=>x.revenue[i])));
+  const top=[...c].sort((a,b)=>b.risk-a.risk).slice(0,6);
+  const byGov=GOVS.filter(g=>scope==='ALL'||g===scope).map(g=>[g,sum(D.centers.filter(x=>x.gov===g).map(x=>x.total))]);
+  const byAdm=scope==='ALL'?byGov:[...new Set(c.map(x=>x.adm))].map(a=>[a.replace('إدارة شباب ',''),sum(c.filter(x=>x.adm===a).map(x=>x.total))]);
+  const mx=Math.max(...byAdm.map(x=>x[1]));
+  const byRule={};f.forEach(x=>byRule[RULE[x.rule]]=(byRule[RULE[x.rule]]||0)+1);const rmx=Math.max(1,...Object.values(byRule));
+  return `<div class="ph"><div><h2>لوحة المتابعة</h2><p>${scopeName()} · الفترة من يناير إلى ديسمبر 2026</p></div></div>
+  <div class="kpis">
+   <div class="kpi"><span>إجمالي الإيرادات</span><b>${num(tot)} ج.م</b><small>متوسط شهري ${num(tot/12)} ج.م</small></div>
+   <div class="kpi"><span>المراكز المتابعة</span><b>${c.length}</b><small>${sum(c.map(x=>x.facilities))} منشأة رياضية</small></div>
+   <div class="kpi warn"><span>ملاحظات مفتوحة</span><b>${f.length}</b><small>${f.filter(x=>x.severity==='HIGH').length} منها بأولوية مرتفعة</small></div>
+   <div class="kpi warn"><span>نقدية محصلة لم تُودع</span><b>${num(gap)} ج.م</b><small>شيت الورديات مقارنة بكشف البنك</small></div>
+   <div class="kpi"><span>مراكز تحتاج تدخلًا</span><b>${hot}</b><small>مؤشر مخاطر 70 فأكثر</small></div>
+  </div>
+  <div class="grid g2">
+   <div class="card"><h3>${scope==='ALL'?'توزيع الملاحظات المفتوحة على المحافظات':'مواقع مراكز '+esc(scope)}</h3><svg id="map" role="img" aria-label="خريطة"></svg>
+    <div class="legend"><span><i style="background:var(--hi)"></i>مخاطر مرتفعة</span><span><i style="background:var(--md)"></i>متوسطة</span><span><i style="background:var(--ok)"></i>منخفضة</span>${scope==='ALL'?'<span>اضغط على المحافظة لعرض مراكزها</span>':''}</div></div>
+   <div class="card"><h3>المراكز الأعلى في مؤشر المخاطر <a href="#centers">كل المراكز</a></h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>المركز</th><th>المحافظة</th><th>المؤشر</th></tr></thead><tbody>
+    ${top.map(x=>`<tr class="click" tabindex="0" data-c="${x.slug}"><td><b>${esc(x.full)}</b><div class="small muted">${esc(x.adm)}</div></td><td>${esc(x.gov)}</td><td style="min-width:150px">${riskCell(x.risk)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  </div>
+  <div class="grid g11">
+   <div class="card"><h3>الإيرادات الشهرية (ج.م)</h3><svg class="ch" id="ch1"></svg></div>
+   <div class="card"><h3>${scope==='ALL'?'الإيرادات حسب المحافظة':'الإيرادات حسب الإدارة'}</h3>
+    ${byAdm.sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><s><i style="width:${v/mx*100}%"></i></s><span class="num">${num(v)}</span></div>`).join('')}
+    <h3 style="margin-top:18px">الملاحظات المفتوحة حسب المجال</h3>
+    ${Object.entries(byRule).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="hb"><span>${esc(n)}</span><s><i style="width:${v/rmx*100}%;background:var(--md)"></i></s><span class="num">${v}</span></div>`).join('')||'<p class="muted">لا توجد ملاحظات مفتوحة.</p>'}
+   </div>
+  </div>
+  <div class="card"><h3>أحدث الملاحظات الرقابية <a href="#findings">عرض الكل</a></h3>${fTable(f.slice().sort((a,b)=>b.since-a.since).slice(0,5))}</div>`;
+};
+V.overview.after=()=>{bars($('#ch1'),[{v:Array.from({length:12},(_,i)=>sum(cs().map(x=>x.revenue[i]))),c:'var(--pri)'}]);drawMap($('#map'));const ro=new ResizeObserver(()=>drawMap($('#map')));ro.observe($('#map'));charts.push(ro)};
+
+function fTable(list,full){
+  if(!list.length)return '<div class="empty">لا توجد ملاحظات في هذا النطاق.</div>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>رقم الملاحظة</th><th>تاريخ الرصد</th><th>المركز</th><th>الملاحظة</th>${full?'<th>المجال</th><th>المسؤول</th>':''}<th>الأولوية</th><th>الحالة</th></tr></thead><tbody>
+  ${list.map(f=>{const c=C[f.center_id],s=ST[f.status];return `<tr class="click" tabindex="0" data-c="${c.slug}" data-f="${esc(f.ref)}"><td class="num">${esc(f.ref)}</td><td class="num">${f.date}</td><td>${esc(c.full)}</td><td>${esc(f.title)}</td>${full?`<td>${RULE[f.rule]}</td><td>${esc(f.owner)}</td>`:''}<td><span class="pill ${f.severity==='HIGH'?'p-hi':'p-md'}">${f.severity==='HIGH'?'مرتفعة':'متوسطة'}</span></td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+
+let q='',fg='ALL',fst='OPEN';
+V.centers=()=>`<div class="ph"><div><h2>المراكز</h2><p>${scopeName()} · ${cs().length} مركز</p></div></div>
+  <div class="card"><div class="tools"><input type="search" id="q" placeholder="بحث باسم المركز أو الإدارة" value="${esc(q)}" aria-label="بحث"></div><div id="ctab"></div></div>`;
+V.centers.after=()=>{const r=()=>{const t=q.trim(),l=cs().filter(c=>!t||c.full.includes(t)||c.adm.includes(t)).sort((a,b)=>b.risk-a.risk);
+  $('#ctab').innerHTML=l.length?`<div class="scroll"><table class="stack"><thead><tr><th>الكود</th><th>المركز</th><th>المحافظة</th><th>الفئة</th><th>الإيرادات (ج.م)</th><th>نسبة الإيداع</th><th>إلغاء حجوزات الشباك</th><th>ملاحظات</th><th>مؤشر المخاطر</th></tr></thead><tbody>
+  ${l.map(c=>{const n=D.findings.filter(f=>f.center_id===c.id&&f.status!=='JUSTIFIED').length,dp=c.dp;return `<tr class="click" tabindex="0" data-c="${c.slug}"><td class="num" dir="ltr" style="text-align:end">${c.no}</td><td><b>${esc(c.full)}</b><div class="small muted">${esc(c.adm)}</div></td><td>${esc(c.gov)}</td><td>${c.area==='URBAN'?'حضر':'ريف'} – ${SZ[c.size]}</td><td class="num">${num(c.total)}</td><td class="num" style="color:${dp<97?'var(--hi)':'inherit'}">${dp.toFixed(1)}%</td><td class="num" style="color:${c.cancel>10?'var(--hi)':'inherit'}">${c.cancel}%</td><td class="num">${n||'–'}</td><td style="min-width:150px">${riskCell(c.risk)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">لا توجد نتائج مطابقة.</div>'};
+  r();$('#q').addEventListener('input',e=>{q=e.target.value;r()});};
+
+V.findings=()=>`<div class="ph"><div><h2>الملاحظات الرقابية</h2><p>${scopeName()} · كل ملاحظة مؤشر يستدعي المراجعة، ولا تُعد بذاتها دليلًا على مخالفة</p></div></div>
+  <div class="card"><div class="tools"><select id="fst" aria-label="الحالة"><option value="OPEN">المفتوحة</option><option value="ALL">كل الحالات</option><option value="JUSTIFIED">المُبررة والمغلقة</option></select>
+  <select id="fg" aria-label="المجال"><option value="ALL">كل المجالات</option>${Object.entries(RULE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div id="ftab"></div></div>`;
+V.findings.after=()=>{$('#fst').value=fst;$('#fg').value=fg;const r=()=>{const l=fs(true).filter(f=>(fst==='ALL'||(fst==='OPEN'?f.status!=='JUSTIFIED':f.status===fst))&&(fg==='ALL'||f.rule===fg)).sort((a,b)=>b.score-a.score);$('#ftab').innerHTML=fTable(l,true)};
+  r();$('#fst').addEventListener('change',e=>{fst=e.target.value;r()});$('#fg').addEventListener('change',e=>{fg=e.target.value;r()});};
+
+let cur=null;
+V.center=()=>{
+  const c=cur,f=D.findings.filter(x=>x.center_id===c.id).sort((a,b)=>(a.status==='JUSTIFIED')-(b.status==='JUSTIFIED')||b.score-a.score),
+   peers=D.centers.filter(p=>p.size===c.size&&p.area===c.area&&p.id!==c.id),pavg=peers.length?sum(peers.map(p=>p.total))/peers.length:0,
+   dp=c.dp,l=lvl(c.risk),em=c.ez_collected?c.ez_settled/c.ez_collected*100:100,mix=c.mix||{},mt=sum(Object.values(mix))||1;
+  const MX={BOOKING:'حجز الملاعب والمنشآت',MEMBERSHIP:'اشتراكات العضوية',RENT:'إيجارات الأصول'};
+  return `<div class="crumb"><a href="#centers">المراكز</a> / ${esc(c.gov)} / ${esc(c.adm)}</div>
+  <div class="ph"><div><h2>${esc(c.full)}</h2><p>كود <bdi dir="ltr">${c.no}</bdi> · ${c.area==='URBAN'?'حضر':'ريف'} – فئة ${SZ[c.size]} · ${c.facilities} منشآت</p></div><div class="rbar" style="min-width:220px"><span class="small muted">مؤشر المخاطر</span>${riskCell(c.risk)}</div></div>
+  <div class="kpis">
+   <div class="kpi"><span>إيرادات 2026</span><b>${num(c.total)} ج.م</b><small>${pavg?`${c.total>=pavg?'أعلى':'أقل'} ${Math.abs(Math.round((c.total/pavg-1)*100))}% من متوسط المراكز المماثلة`:''}</small></div>
+   <div class="kpi${dp<97?' warn':''}"><span>نسبة إيداع النقدية</span><b>${dp.toFixed(1)}%</b><small>${num(c.gap)} ج.م غير مودعة</small></div>
+   <div class="kpi${em<97?' warn':''}"><span>مطابقة تحصيل EZYXS مع البنك</span><b>${em.toFixed(1)}%</b><small>${num(c.ez_collected-c.ez_settled)} ج.م لم تصل للحساب</small></div>
+   <div class="kpi${c.cancel>10?' warn':''}"><span>الحجوزات</span><b>${num(c.bookings)}</b><small>${c.ez_share}% من الإيراد عبر EZYXS · إلغاء الشباك ${c.cancel}% (المتوسط ${D.national_cancel}%)</small></div>
+  </div>
+  <div class="grid g11">
+   <div class="card"><h3>النقدية المحصلة والمودعة شهريًا (ج.م)</h3><svg class="ch" id="ch2"></svg>${legend([['var(--pri)','محصلة بالورديات'],['light-dark(#9fd0cc,#2d6e69)','مودعة بالبنك']])}</div>
+   <div class="card"><h3>الإيرادات الشهرية (ج.م)</h3><svg class="ch" id="ch3"></svg>
+    <h3 style="margin-top:14px">مصادر الإيراد</h3>${Object.entries(mix).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${MX[k]||k}</span><s><i style="width:${v/mt*100}%"></i></s><span class="num">${Math.round(v/mt*100)}%</span></div>`).join('')}</div>
+  </div>
+  <div class="card"><h3>الملاحظات الرقابية على المركز</h3>
+   ${f.length?f.map(x=>{const s=ST[x.status];return `<div class="fd" id="f-${esc(x.ref)}"><h4>${esc(x.title)} <span class="pill ${s[1]}">${s[0]}</span> <span class="pill ${x.severity==='HIGH'?'p-hi':'p-md'}">أولوية ${x.severity==='HIGH'?'مرتفعة':'متوسطة'}</span></h4>
+    <div class="meta">ملاحظة رقم <bdi>${esc(x.ref)}</bdi> · رُصدت في ${x.date} · ${RULE[x.rule]} · المسؤول: ${esc(x.owner)}</div><div class="meta">مصدر البيانات: ${esc(x.source||'')}</div><p>${esc(x.why)}</p>
+    ${x.review?`<div class="note">${esc(x.review)}</div>`:''}
+    <div class="meta" style="margin-top:6px">${x.log.map(e=>`${e.t}: ${esc(e.x)}`).join(' ← ')}</div>
+    ${x.status==='NEW'?`<div class="acts"><button class="btn pri" data-act="rev" data-f="${esc(x.ref)}">إحالة للمراجعة</button><button class="btn" data-act="ask" data-f="${esc(x.ref)}">طلب إيضاح من المركز</button></div>`:''}</div>`}).join(''):'<div class="empty">لا توجد ملاحظات على هذا المركز خلال الفترة.</div>'}
+  </div>`;
+};
+V.center.after=()=>{const c=cur;bars($('#ch2'),[{v:c.cash_m,c:'var(--pri)'},{v:c.dep_m,c:'light-dark(#9fd0cc,#2d6e69)'}]);bars($('#ch3'),[{v:c.revenue,c:'var(--pri)'}],{h:180})};
+
+// ---------- المساعد ----------
+const chat=[];
+const SUG=['ما المراكز الأعلى في مؤشر المخاطر؟','ما إجمالي النقدية غير المودعة؟','ما الإيجارات المتأخرة؟','قارن إيرادات المحافظات','ما المراكز التي انخفضت إيراداتها؟','ما الأصول غير المستغلة؟','ما التحصيلات الإلكترونية التي لم تصل للبنك؟','أين ترتفع نسبة إلغاء الحجوزات؟'];
+function answer(t){
+  const c=cs(),f=fs(),has=(...w)=>w.some(x=>t.includes(x));
+  const L=a=>a.length?a.join('\n'):'لا توجد بيانات مطابقة في نطاق صلاحياتك.';
+  if(has('مخاطر','أخطر','تدخل'))return L([...c].filter(x=>x.risk>0).sort((a,b)=>b.risk-a.risk).slice(0,5).map((x,i)=>`${i+1}. ${x.full} (${x.gov}): مؤشر ${x.risk}، ${D.findings.filter(y=>y.center_id===x.id&&y.status!=='JUSTIFIED').map(y=>y.title).join('، ')}`));
+  if(has('مودع','إيداع','نقدية','البنك'))return L(c.filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).map(x=>`${x.full}: ${num(x.gap)} ج.م من أصل ${num(x.cash)} ج.م محصلة نقدًا`).concat(c.some(x=>x.gap>0)?[`الإجمالي: ${num(sum(c.map(x=>x.gap)))} ج.م`]:[]));
+  if(has('إلكتروني','EZYXS','تسوية','لم تصل'))return L(f.filter(x=>x.rule==='ONLINE_NOT_SETTLED').map(x=>`${C[x.center_id].full}: ${x.why} (المصدر: ${x.source})`));
+  if(has('إلغاء','ملغاة','الغاء'))return L(f.filter(x=>x.rule==='COUNTER_CANCEL_HIGH').map(x=>`${C[x.center_id].full}: ${x.why} (المصدر: ${x.source})`));
+  if(has('إيجار','متأخر'))return L(f.filter(x=>x.rule==='RENT_OVERDUE').map(x=>`${C[x.center_id].full}: ${x.why}`));
+  if(has('قارن','المحافظات','محافظة'))return L(GOVS.filter(g=>scope==='ALL'||g===scope).map(g=>{const a=D.centers.filter(x=>x.gov===g);return `${g}: ${num(sum(a.map(x=>x.total)))} ج.م من ${a.length} مراكز، ${D.findings.filter(y=>y.status!=='JUSTIFIED'&&C[y.center_id].gov===g).length} ملاحظات مفتوحة`}));
+  if(has('انخفض','انخفاض','تراجع','نقص'))return L(f.filter(x=>x.rule==='REVENUE_DROP').map(x=>`${C[x.center_id].full}: ${x.why}`));
+  if(has('أصول','أصل','مستغل','مؤجر'))return L(f.filter(x=>x.rule==='ASSET_VACANT'||x.rule==='LOW_UTILIZATION').map(x=>`${C[x.center_id].full}: ${x.why}`));
+  if(has('كهرباء','مياه','مرافق','فاتورة','فواتير'))return L(fs(true).filter(x=>x.rule==='UTILITY_SPIKE').map(x=>`${C[x.center_id].full}: ${x.why}${x.status==='JUSTIFIED'?' (تم قبول المبرر)':''}`));
+  const hit=c.find(x=>t.includes(x.name));
+  if(hit)return `${hit.full}: إيرادات 2026 ${num(hit.total)} ج.م، نسبة إيداع ${hit.dp.toFixed(1)}%، مؤشر المخاطر ${hit.risk}.`+(D.findings.filter(y=>y.center_id===hit.id).map(y=>'\n- '+y.title).join(''));
+  if(D.centers.some(x=>t.includes(x.name)))return 'هذا المركز خارج نطاق صلاحياتك الحالي.';
+  return 'لم أتمكن من تحديد المطلوب. يمكنك السؤال عن المخاطر، أو الإيداعات، أو الإيجارات، أو الأصول، أو إيرادات المحافظات، أو كتابة اسم مركز.';
+}
+V.ask=()=>`<div class="ph"><div><h2>المساعد</h2><p>يجيب من بيانات المنظومة في حدود نطاق صلاحياتك (${scopeName()})، ولا يُجري أي تعديل على البيانات</p></div></div>
+ <div class="card"><div class="chat" id="chat" aria-live="polite">${chat.length?chat.map(m=>`<div class="msg ${m.k}">${esc(m.t)}${m.k==='a'?`<small>المصدر: بيانات المنظومة حتى 31/12/2026</small>`:''}</div>`).join(''):'<div class="empty">اكتب سؤالك أو اختر من الأسئلة المقترحة.</div>'}</div>
+ <div class="sugs">${SUG.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <form class="ask" id="askf"><input id="askq" placeholder="اكتب سؤالك هنا" aria-label="السؤال" autocomplete="off"><button class="btn pri">إرسال</button></form></div>`;
+V.ask.after=()=>{const ch=$('#chat');ch.scrollTop=ch.scrollHeight;
+  const go=t=>{t=t.trim();if(!t)return;chat.push({k:'q',t},{k:'a',t:answer(t)});render()};
+  $('#askf').addEventListener('submit',e=>{e.preventDefault();go($('#askq').value)});
+  document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));};
+
+const TITLES={overview:'لوحة المتابعة',centers:'المراكز',findings:'الملاحظات الرقابية',ask:'المساعد',center:'بيانات المركز'};
+function render(){
+  charts.splice(0).forEach(r=>r.disconnect());
+  const h=location.hash.slice(1)||'overview';let v=h;
+  if(h.startsWith('center-')){cur=D.centers.find(c=>c.slug===h);if(!cur||!inScope(cur)){v='centers'}else v='center'}
+  if(!V[v])v='overview';
+  $('#main').innerHTML=V[v]();V[v].after&&V[v].after();
+  $('#htitle').textContent=TITLES[v];
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='center'&&a.dataset.v==='centers')));
+  $('#ncnt').textContent=fs().length;
+}
+const goC=s=>{location.hash=s};
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){const f=D.findings.find(x=>x.ref===b.dataset.f),d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    if(b.dataset.act==='rev'){f.status='REVIEW';f.log.push({t:ds,x:'إحالة للمراجعة بواسطة منى سامي'});toast('تمت إحالة الملاحظة '+f.ref+' للمراجعة')}
+    else{f.status='REVIEW';f.log.push({t:ds,x:'طلب إيضاح من مدير المركز (المهلة 7 أيام)'});toast('تم إرسال طلب الإيضاح لمدير المركز')}
+    render();return}
+  const r=e.target.closest('[data-c]');if(r)goC(r.dataset.c);
+  const g=e.target.closest('[data-g]');if(g){scope=g.dataset.g;$('#scope').value=scope;render()}
+});
+$('#main').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-c],[data-g]');if(t&&!t.matches('button')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#scope').addEventListener('change',e=>{scope=e.target.value;$('#urole').textContent=scope==='ALL'?'إدارة المتابعة المركزية':'مديرية الشباب والرياضة بـ'+scope;render()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
